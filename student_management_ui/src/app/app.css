@@ -1,0 +1,16 @@
+
+.container {
+  width: 90%;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: purple;
+  padding: 20px;
+}
+
+hr {
+  margin: 25px 0;
+}

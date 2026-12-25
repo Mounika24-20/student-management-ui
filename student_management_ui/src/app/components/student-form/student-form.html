@@ -1,0 +1,58 @@
+
+<h2>Add New Student</h2>
+
+<form #studentForm="ngForm" (ngSubmit)="addStudent()">
+
+  <label>Full Name:</label>
+  <input
+    type="text"
+    name="fullName"
+    [(ngModel)]="student.fullName"
+    required
+    minlength="2"
+    placeholder="Enter full name"
+  />
+
+  <label>Email:</label>
+  <input
+    type="email"
+    name="email"
+    [(ngModel)]="student.email"
+    required
+    email
+    placeholder="Enter email"
+  />
+
+  <label>Course:</label>
+  <select
+    name="course"
+    [(ngModel)]="student.course"
+    required
+  >
+    <option value="" disabled>Select Course</option>
+    <option value="Java">Java</option>
+    <option value="Python">Python</option>
+    <option value="Angular">Angular</option>
+    <option value="Data Engineering">Data Engineering</option>
+  </select>
+
+  <label>Age:</label>
+  <input
+    type="number"
+    name="age"
+    [(ngModel)]="student.age"
+    required
+    min="16"
+    max="100"
+  />
+
+  <button type="submit">
+  Add Student
+</button>
+
+<p>Form Status: {{ studentForm.status }}</p>
+<p>Form Valid: {{ studentForm.valid }}</p>
+
+</form>
+
+<p>{{ message }}</p>

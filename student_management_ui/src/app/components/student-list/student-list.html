@@ -1,0 +1,41 @@
+<h2>Student List</h2>
+<p>Total Students: {{ students.length }}</p>
+<input
+  type="text"
+  placeholder="Search by name, email or course"
+  [(ngModel)]="searchText"
+  (input)="searchStudents()"
+/>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Full Name</th>
+      <th>Email</th>
+      <th>Course</th>
+      <th>Age</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (student of students; track student.id) {
+      <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.fullName }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.course }}</td>
+        <td>{{ student.age }}</td>
+        <td>
+          <button (click)="editStudent(student)">Edit</button>
+          <button (click)="deleteStudent(student.id)">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">No students found!</td>
+      </tr>
+    }
+  </tbody>
+</table>
